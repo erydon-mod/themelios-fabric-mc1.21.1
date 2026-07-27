@@ -7,6 +7,26 @@ group = maven_group
 version = mod_version
 base { archivesName = archives_base_name }
 
+def textureDedupeEnabled = providers.gradleProperty('textureDedupe')
+        .map { it.toBoolean() }
+        .getOrElse(true)
+def textureDedupePython = providers.gradleProperty('textureDedupePython')
+        .getOrElse('python')
+def textureDedupeTool = file('tools/texture_dedupe.py')
+def textureDedupeTests = file('tools/test_texture_dedupe.py')
+def textureDedupeConfig = file('config/texture-dedupe-source.json')
+def textureDedupeSourceId = 'themelios-native-mc1.21.1'
+def textureDedupeReportDir = layout.buildDirectory.dir('reports/texture-dedupe')
+def textureDedupeInventoryJson = textureDedupeReportDir.map {
+    it.file('inventory.json')
+}
+def textureDedupeInventoryCsv = textureDedupeReportDir.map {
+    it.file('inventory.csv')
+}
+def textureDedupePlan = textureDedupeReportDir.map {
+    it.file('native-plan.json')
+}
+
 def continuityJar = file('libs/continuity-3.0.0+1.21.jar')
 if (!continuityJar.exists()) {
     throw new GradleException("Missing Continuity jar: ${continuityJar}")
@@ -28,6 +48,8 @@ dependencies {
 
     modRuntimeOnly "maven.modrinth:sodium:mc1.21.1-0.6.13-fabric"
     modRuntimeOnly "maven.modrinth:iris:1.8.8+1.21.1-fabric"
+
+    testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
 
     runtimeOnly "org.anarres:jcpp:1.4.14"
     runtimeOnly "org.antlr:antlr4-runtime:4.13.1"
@@ -59,6 +81,64 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+tasks.register('textureDedupeInventory', Exec) {
+    group = 'texture deduplication'
+    description = 'Inventories canonical native PNG resources without modifying the source tree.'
+    onlyIf { textureDedupeEnabled }
+    inputs.files(textureDedupeTool, textureDedupeConfig)
+    inputs.files(fileTree('src/main/resources') {
+        include '**/*.json'
+        include '**/*.png'
+        include '**/*.png.mcmeta'
+        include '**/*.properties'
+        include '**/*.mtl'
+        include '**/*.obj'
+        include '**/*.txt'
+    })
+    outputs.files(textureDedupeInventoryJson, textureDedupeInventoryCsv)
+    doFirst {
+        textureDedupeReportDir.get().asFile.mkdirs()
+        commandLine textureDedupePython,
+                textureDedupeTool,
+                'inventory',
+                '--config', textureDedupeConfig,
+                '--json-out', textureDedupeInventoryJson.get().asFile,
+                '--csv-out', textureDedupeInventoryCsv.get().asFile
+    }
+}
+
+tasks.register('textureDedupePlan', Exec) {
+    group = 'texture deduplication'
+    description = 'Generates the exact-byte, source-scoped native texture alias plan.'
+    onlyIf { textureDedupeEnabled }
+    dependsOn tasks.named('textureDedupeInventory')
+    inputs.files(textureDedupeTool, textureDedupeConfig)
+    inputs.file(textureDedupeInventoryJson)
+    outputs.file(textureDedupePlan)
+    doFirst {
+        textureDedupeReportDir.get().asFile.mkdirs()
+        commandLine textureDedupePython,
+                textureDedupeTool,
+                'plan',
+                '--config', textureDedupeConfig,
+                '--inventory', textureDedupeInventoryJson.get().asFile,
+                '--source', textureDedupeSourceId,
+                '--output', textureDedupePlan.get().asFile
+    }
+}
+
+tasks.register('testTextureDedupeTool', Exec) {
+    group = 'verification'
+    description = 'Runs deterministic tests for the vendored texture deduplication tool.'
+    inputs.files(textureDedupeTool, textureDedupeTests)
+    commandLine textureDedupePython,
+            '-m', 'unittest', 'tools/test_texture_dedupe.py', '-v'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
 tasks.withType(ProcessResources).configureEach {
     filteringCharset = 'UTF-8'
     filesMatching('fabric.mod.json') {
@@ -66,12 +146,87 @@ tasks.withType(ProcessResources).configureEach {
     }
 }
 
+tasks.named('processResources') {
+    inputs.property('textureDedupeEnabled', textureDedupeEnabled)
+    if (textureDedupeEnabled) {
+        dependsOn tasks.named('textureDedupePlan')
+        inputs.files(textureDedupeTool, textureDedupeConfig, textureDedupePlan)
+    }
+    doFirst {
+        project.delete(fileTree(destinationDir) {
+            include 'assets/*/texture_aliases/**'
+            include 'assets/*/texture_blobs/**'
+        })
+    }
+    doLast {
+        if (!textureDedupeEnabled) {
+            return
+        }
+        def reportDir = textureDedupeReportDir.get().asFile
+        reportDir.mkdirs()
+        def applyReport = new File(reportDir, 'apply.json')
+        project.exec {
+            commandLine textureDedupePython,
+                    textureDedupeTool,
+                    'apply',
+                    '--config', textureDedupePlan.get().asFile,
+                    '--stage-root', destinationDir,
+                    '--report-out', applyReport
+        }.assertNormalExitValue()
+        project.exec {
+            commandLine textureDedupePython,
+                    textureDedupeTool,
+                    'validate',
+                    '--config', textureDedupePlan.get().asFile,
+                    '--stage-root', destinationDir,
+                    '--report-out', new File(reportDir, 'validate.json')
+        }.assertNormalExitValue()
+        def applied = new groovy.json.JsonSlurper().parse(applyReport)
+        if (applied.aliases_applied != 13_204 || applied.group_count != 111) {
+            throw new GradleException(
+                    "Native texture alias plan drifted: expected 13,204 aliases/"
+                            + "111 blobs, found ${applied.aliases_applied}/"
+                            + "${applied.group_count}"
+            )
+        }
+    }
+}
+
+tasks.register('validateTextureAliases', Exec) {
+    group = 'verification'
+    description = 'Revalidates generated native alias manifests and canonical blobs.'
+    dependsOn tasks.named('processResources')
+    onlyIf { textureDedupeEnabled }
+    inputs.files(textureDedupeTool, textureDedupePlan)
+    inputs.dir(layout.buildDirectory.dir('resources/main'))
+    outputs.file(textureDedupeReportDir.map { it.file('validate-explicit.json') })
+    doFirst {
+        commandLine textureDedupePython,
+                textureDedupeTool,
+                'validate',
+                '--config', textureDedupePlan.get().asFile,
+                '--stage-root', layout.buildDirectory.dir('resources/main').get().asFile,
+                '--report-out', textureDedupeReportDir.get()
+                        .file('validate-explicit.json').asFile
+    }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('testTextureDedupeTool')
+    if (textureDedupeEnabled) {
+        dependsOn tasks.named('validateTextureAliases')
+    }
+}
+
 tasks.withType(Jar).configureEach {
     duplicatesStrategy = DuplicatesStrategy.FAIL
+    zip64 = true
     from('LICENSE') {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
 }
+
+apply from: 'gradle/texture-dedupe-audit.gradle'
 
 publishing {
     publications {

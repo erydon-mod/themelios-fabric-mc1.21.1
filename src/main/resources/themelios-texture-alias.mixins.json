@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.oliver.erydonthemelios.mixin.client.texturealias",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ResourcePackProfileMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

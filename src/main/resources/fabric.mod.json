@@ -19,8 +19,15 @@
     ]
   },
   "mixins": [
-    "themelios.mixins.json"
+    "themelios.mixins.json",
+    {
+      "config": "themelios-texture-alias.mixins.json",
+      "environment": "client"
+    }
   ],
+  "custom": {
+    "erydon:texture_alias_resolver": 1
+  },
   "depends": {
     "fabricloader": ">=0.19.3",
     "fabric": "*",
