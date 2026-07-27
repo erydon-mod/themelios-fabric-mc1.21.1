@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "themelios",
+  "version": "${version}",
+  "name": "ERYDON Themelios",
+  "description": "Basic building shapes for ERYDON.",
+  "icon": "assets/themelios/icon.png",
+  "authors": [
+    "Oliver"
+  ],
+  "license": "LicenseRef-Oliver-Restricted-1.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.oliver.erydonthemelios.ErydonThemelios"
+    ],
+    "client": [
+      "com.oliver.erydonthemelios.ErydonThemeliosClient"
+    ]
+  },
+  "mixins": [
+    "themelios.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "fabric": "*",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  }
+}

@@ -1,0 +1,14 @@
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.jar binary
+*.zip binary
+*.gz binary
+*.dat binary
+*.mca binary
+
+# Continuity/OptiFine property files are byte-sensitive.
+/src/main/resources/**/*.properties binary
