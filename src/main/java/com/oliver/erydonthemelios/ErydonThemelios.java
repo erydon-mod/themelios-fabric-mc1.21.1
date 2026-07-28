@@ -1,5 +1,6 @@
 package com.oliver.erydonthemelios;
 
+import com.oliver.erydonthemelios.compat.FamilyReleaseCompatibility;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,6 +16,7 @@ public final class ErydonThemelios implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        FamilyReleaseCompatibility.enforce(MOD_ID);
         logStartupTextLogo();
         LOGGER.info("[{}] Initialising", MOD_ID);
         ModBlocks.register();
