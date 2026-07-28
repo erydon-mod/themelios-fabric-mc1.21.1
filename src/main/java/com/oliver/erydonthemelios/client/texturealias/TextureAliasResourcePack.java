@@ -79,6 +79,9 @@ public class TextureAliasResourcePack implements ResourcePack {
         if (findHandler(pack, namespace) != null) {
             return pack;
         }
+        if (!pack.getNamespaces(ResourceType.CLIENT_RESOURCES).contains(namespace)) {
+            return pack;
+        }
 
         try {
             TextureAliasManifest manifest = TextureAliasManifest.load(pack, namespace);

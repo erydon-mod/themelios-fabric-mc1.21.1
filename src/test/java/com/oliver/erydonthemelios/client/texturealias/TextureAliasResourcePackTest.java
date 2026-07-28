@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 
 import static com.oliver.erydonthemelios.client.texturealias.TextureAliasTestSupport.ALIAS;
 import static com.oliver.erydonthemelios.client.texturealias.TextureAliasTestSupport.NAMESPACE;
@@ -99,6 +100,34 @@ class TextureAliasResourcePackTest {
                 fixture.pack(),
                 TextureAliasResourcePack.wrap(fixture.pack(), NAMESPACE)
         );
+    }
+
+    @Test
+    void familyWrapperSkipsNotReadyVirtualPackOutsideFamilyNamespaces() {
+        TextureAliasTestSupport.NullStreamPack pack =
+                new TextureAliasTestSupport.NullStreamPack(
+                        "PFM-Runtime-RP",
+                        Set.of("pfm")
+                );
+
+        assertSame(pack, TextureAliasResourcePack.wrapFamilyNamespaces(pack));
+        assertEquals(0, pack.openCount());
+        pack.close();
+        assertEquals(1, pack.closeCount());
+    }
+
+    @Test
+    void nullManifestStreamIsTreatedAsMissing() {
+        TextureAliasTestSupport.NullStreamPack pack =
+                new TextureAliasTestSupport.NullStreamPack(
+                        "not-ready",
+                        Set.of(NAMESPACE)
+                );
+
+        assertSame(pack, TextureAliasResourcePack.wrap(pack, NAMESPACE));
+        assertEquals(1, pack.openCount());
+        pack.close();
+        assertEquals(1, pack.closeCount());
     }
 
     private static byte[] read(

@@ -46,8 +46,11 @@ final class TextureAliasManifest {
         }
 
         JsonObject root;
-        try (InputStream input = supplier.get();
-             InputStreamReader reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
+        try (InputStream input = supplier.get()) {
+            if (input == null) {
+                return null;
+            }
+            InputStreamReader reader = new InputStreamReader(input, StandardCharsets.UTF_8);
             root = JsonParser.parseReader(reader).getAsJsonObject();
         } catch (RuntimeException exception) {
             throw new IOException("Malformed JSON in " + manifestId, exception);
