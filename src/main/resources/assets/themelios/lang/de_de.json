@@ -1,6 +1,8 @@
 {
   "item.themelios.emblem": "ERYDON Themelios-Emblem",
-  "message.erydon_family.resource_packs.notice": "ERYDON verwendet jetzt native 16x-Texturen. Optionale 32x- und 64x-PBR-Pakete: %s",
-  "message.erydon_family.resource_packs.link": "ERYDON auf Modrinth ansehen",
-  "message.erydon_family.resource_packs.open_link": "Die ERYDON-Seite auf Modrinth öffnen"
+  "message.erydon_family.resource_packs.notice": "ERYDON verwendet jetzt native 16x-Texturen. Lade die optionalen 32x- und 64x-Pakete bei %s oder %s herunter.",
+  "message.erydon_family.resource_packs.modrinth": "Modrinth",
+  "message.erydon_family.resource_packs.curseforge": "CurseForge",
+  "message.erydon_family.resource_packs.open_modrinth": "Die ERYDON-Seite auf Modrinth öffnen",
+  "message.erydon_family.resource_packs.open_curseforge": "Die ERYDON-Projektseite auf CurseForge öffnen"
 }

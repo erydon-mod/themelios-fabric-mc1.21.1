@@ -2537,7 +2537,9 @@
     "block.themelios.striatus_nerium_weave_grout_cylinder_large": "Striatus and Nerium Weave Grout Large Cylinder",
     "block.themelios.striatus_rusticated_cylinder_small": "Striatus Rusticated Small Cylinder",
     "block.themelios.striatus_rusticated_cylinder_large": "Striatus Rusticated Large Cylinder",
-    "message.erydon_family.resource_packs.notice": "ERYDON now uses native 16x textures. Get the optional 32x and 64x PBR packs: %s",
-    "message.erydon_family.resource_packs.link": "Browse ERYDON on Modrinth",
-    "message.erydon_family.resource_packs.open_link": "Open the ERYDON Modrinth page"
+    "message.erydon_family.resource_packs.notice": "ERYDON now uses native 16x textures. Download the optional 32x and 64x packs from %s or %s.",
+    "message.erydon_family.resource_packs.modrinth": "Modrinth",
+    "message.erydon_family.resource_packs.curseforge": "CurseForge",
+    "message.erydon_family.resource_packs.open_modrinth": "Open the ERYDON Modrinth page",
+    "message.erydon_family.resource_packs.open_curseforge": "Open the ERYDON CurseForge projects page"
 }
