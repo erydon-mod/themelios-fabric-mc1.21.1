@@ -33,7 +33,7 @@ public final class FamilyTextureAliasCoordinator {
                 : pack;
     }
 
-    static boolean isLeader() {
+    public static boolean isLeader() {
         String leader = FabricLoader.getInstance().getAllMods().stream()
                 .map(ModContainer::getMetadata)
                 .filter(FamilyTextureAliasCoordinator::hasResolverCapability)
