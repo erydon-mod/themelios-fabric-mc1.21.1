@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "themelios",
   "version": "${version}",
-  "name": "ERYDON Themelios",
+  "name": "ERYDON THEMELIOS",
   "description": "Basic building shapes for ERYDON.",
   "icon": "assets/themelios/icon.png",
   "authors": [
