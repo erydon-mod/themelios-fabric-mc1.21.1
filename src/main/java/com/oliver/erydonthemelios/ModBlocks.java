@@ -6,6 +6,8 @@ import com.oliver.erydonthemelios.block.LayerVerticalBlock;
 import com.oliver.erydonthemelios.block.PostBlock;
 import com.oliver.erydonthemelios.block.VerticalSliceBlock;
 import com.oliver.erydonthemelios.block.CylinderBlock;
+import com.oliver.erydonthemelios.item.ThemeliosBlockItem;
+import com.oliver.erydonthemelios.migration.ThemeliosIdMigration;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
@@ -13,7 +15,6 @@ import net.minecraft.block.MapColor;
 import net.minecraft.block.SlabBlock;
 import net.minecraft.block.StairsBlock;
 import net.minecraft.block.WallBlock;
-import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -103,12 +104,13 @@ public final class ModBlocks {
     }
 
     private static Block registerBlock(String name, Block block) {
-        registerBlockItem(name, block);
-        return Registry.register(Registries.BLOCK, id(name), block);
+        String canonicalName = ThemeliosIdMigration.canonicalPath(name);
+        registerBlockItem(canonicalName, block);
+        return Registry.register(Registries.BLOCK, id(canonicalName), block);
     }
 
     private static Item registerBlockItem(String name, Block block) {
-        return Registry.register(Registries.ITEM, id(name), new BlockItem(block, new Item.Settings()));
+        return Registry.register(Registries.ITEM, id(name), new ThemeliosBlockItem(block, new Item.Settings()));
     }
 
     private static Identifier id(String name) {

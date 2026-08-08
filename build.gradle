@@ -33,6 +33,9 @@ def textureDedupeInventoryCsv = textureDedupeReportDir.map {
 def textureDedupePlan = textureDedupeReportDir.map {
     it.file('native-plan.json')
 }
+def idMigrationTool = file('tools/id_migration.py')
+def idMigrationManifest = file('src/main/resources/data/themelios/id_migration.tsv')
+def idMigrationReport = layout.buildDirectory.file('reports/id-migration/source-audit.json')
 
 def continuityJar = file('libs/continuity-3.0.0+1.21.jar')
 if (!continuityJar.exists()) {
@@ -41,6 +44,9 @@ if (!continuityJar.exists()) {
 
 repositories {
     maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://maven.shedaniel.me/' }
+    maven { url = 'https://maven.blamejared.com' }
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
     maven { url = 'https://api.modrinth.com/maven' }
     mavenCentral()
 }
@@ -52,6 +58,11 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
     modCompileOnly files(continuityJar)
     modLocalRuntime files(continuityJar)
+    modCompileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:${rei_version}"
+    modCompileOnly("mezz.jei:jei-1.21.1-fabric:${jei_version}") {
+        transitive = false
+    }
+    modCompileOnly "dev.emi:emi-fabric:${emi_version}:api"
 
     modRuntimeOnly "maven.modrinth:sodium:mc1.21.1-0.6.13-fabric"
     modRuntimeOnly "maven.modrinth:iris:1.8.8+1.21.1-fabric"
@@ -142,6 +153,27 @@ tasks.register('testTextureDedupeTool', Exec) {
             '-m', 'unittest', 'tools/test_texture_dedupe.py', '-v'
 }
 
+tasks.register('auditThemeliosIdMigration', Exec) {
+    group = 'verification'
+    description = 'Checks the approved Themelios ID map, canonical resources, translations, CTM stability, and held cylinders.'
+    inputs.files(idMigrationTool, idMigrationManifest)
+    inputs.files(fileTree('src/main/resources/assets/themelios/blockstates') { include '*.json' })
+    inputs.files(fileTree('src/main/resources/assets/themelios/models/item') { include '*.json' })
+    inputs.files(fileTree('src/main/resources/assets/themelios/lang') { include '*.json' })
+    inputs.files(fileTree('src/main/resources/data') { include '**/*.json' })
+    inputs.files(fileTree('src/main/resources') { include '**/*.properties' })
+    outputs.file(idMigrationReport)
+    doFirst {
+        idMigrationReport.get().asFile.parentFile.mkdirs()
+        commandLine textureDedupePython,
+                idMigrationTool,
+                'audit',
+                '--manifest', idMigrationManifest,
+                '--repo', projectDir,
+                '--report', idMigrationReport.get().asFile
+    }
+}
+
 tasks.withType(Test).configureEach {
     useJUnitPlatform()
 }
@@ -220,6 +252,7 @@ tasks.register('validateTextureAliases', Exec) {
 }
 
 tasks.named('check') {
+    dependsOn tasks.named('auditThemeliosIdMigration')
     dependsOn tasks.named('testTextureDedupeTool')
     if (textureDedupeEnabled) {
         dependsOn tasks.named('validateTextureAliases')

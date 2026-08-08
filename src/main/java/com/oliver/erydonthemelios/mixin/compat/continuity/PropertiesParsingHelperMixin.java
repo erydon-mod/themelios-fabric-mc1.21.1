@@ -1,6 +1,7 @@
 package com.oliver.erydonthemelios.mixin.compat.continuity;
 
 import com.oliver.erydonthemelios.ErydonThemelios;
+import com.oliver.erydonthemelios.migration.ThemeliosIdMigration;
 import me.pepperbell.continuity.client.properties.PropertiesParsingHelper;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.block.BlockState;
@@ -95,7 +96,8 @@ public abstract class PropertiesParsingHelperMixin {
             return token;
         }
 
-        Identifier themeliosId = Identifier.of(ErydonThemelios.MOD_ID, path);
+        String canonicalPath = ThemeliosIdMigration.canonicalPath(path);
+        Identifier themeliosId = Identifier.of(ErydonThemelios.MOD_ID, canonicalPath);
         if (!Registries.BLOCK.containsId(themeliosId)) {
             return null;
         }

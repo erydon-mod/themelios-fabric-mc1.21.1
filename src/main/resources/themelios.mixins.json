@@ -3,7 +3,10 @@
   "package": "com.oliver.erydonthemelios.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "compat.continuity.PropertiesParsingHelperMixin"
+    "compat.continuity.PropertiesParsingHelperMixin",
+    "client.compat.axiom.BlockListEntryMixin",
+    "client.compat.rei.ReiIdentifierArgumentTypeMixin",
+    "client.compat.rei.ReiTextArgumentTypeMixin"
   ],
   "injectors": {
     "defaultRequire": 0

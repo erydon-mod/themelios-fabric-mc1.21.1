@@ -16,6 +16,9 @@
     ],
     "client": [
       "com.oliver.erydonthemelios.ErydonThemeliosClient"
+    ],
+    "emi": [
+      "com.oliver.erydonthemelios.compat.emi.ThemeliosEmiPlugin"
     ]
   },
   "mixins": [
@@ -34,5 +37,11 @@
     "fabric": "*",
     "minecraft": "1.21.1",
     "java": ">=21"
+  },
+  "suggests": {
+    "roughlyenoughitems": "*",
+    "jei": "*",
+    "emi": "*",
+    "axiom": "*"
   }
 }
