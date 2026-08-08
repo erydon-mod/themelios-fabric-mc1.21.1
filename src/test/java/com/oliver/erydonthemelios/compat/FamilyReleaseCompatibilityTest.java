@@ -9,27 +9,51 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class FamilyReleaseCompatibilityTest {
     @Test
-    void matchingFamilyVersionsAreAccepted() {
-        assertTrue(FamilyReleaseCompatibility.findVersionMismatches(
-                "1.6.0",
+    void matchingGenerationAcceptsIndependentProductVersions() {
+        assertTrue(FamilyReleaseCompatibility.findGenerationMismatches(
+                2,
                 Map.of(
-                        "erydon", "1.6.0",
-                        "themelios", "1.6.0",
-                        "daedalon", "1.6.0"
+                        "erydon", "2.0.0",
+                        "themelios", "2.0.0",
+                        "daedalon", "1.0.0"
+                ),
+                Map.of(
+                        "erydon", 2,
+                        "themelios", 2,
+                        "daedalon", 2
                 )
         ).isEmpty());
     }
 
     @Test
-    void oldFamilyVersionsAreRejected() {
+    void differentGenerationIsRejectedRegardlessOfProductVersion() {
         assertEquals(
-                java.util.List.of("erydon 1.5.13"),
-                FamilyReleaseCompatibility.findVersionMismatches(
-                        "1.6.0",
+                java.util.List.of("themelios 2.0.0 (compatibility generation 1)"),
+                FamilyReleaseCompatibility.findGenerationMismatches(
+                        2,
                         Map.of(
-                                "erydon", "1.5.13",
-                                "themelios", "1.6.0"
+                                "erydon", "2.0.0",
+                                "themelios", "2.0.0"
+                        ),
+                        Map.of(
+                                "erydon", 2,
+                                "themelios", 1
                         )
+                )
+        );
+    }
+
+    @Test
+    void missingGenerationIsRejectedAsLegacyOrUnknown() {
+        assertEquals(
+                java.util.List.of("daedalon 0.9.0 (missing compatibility generation)"),
+                FamilyReleaseCompatibility.findGenerationMismatches(
+                        2,
+                        Map.of(
+                                "erydon", "2.0.0",
+                                "daedalon", "0.9.0"
+                        ),
+                        Map.of("erydon", 2)
                 )
         );
     }

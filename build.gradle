@@ -5,7 +5,14 @@ plugins {
 
 group = maven_group
 version = mod_version
-base { archivesName = archives_base_name }
+def familyCompatibilityGeneration = providers
+        .gradleProperty('family_compatibility_generation')
+        .map { it.toInteger() }
+        .get()
+if (familyCompatibilityGeneration < 1) {
+    throw new GradleException('family_compatibility_generation must be positive')
+}
+base { archivesName = "${archives_base_name}-compat${familyCompatibilityGeneration}" }
 
 def textureDedupeEnabled = providers.gradleProperty('textureDedupe')
         .map { it.toBoolean() }
@@ -141,8 +148,9 @@ tasks.withType(Test).configureEach {
 
 tasks.withType(ProcessResources).configureEach {
     filteringCharset = 'UTF-8'
+    inputs.property('familyCompatibilityGeneration', familyCompatibilityGeneration)
     filesMatching('fabric.mod.json') {
-        expand 'version': project.version
+        expand('version': project.version)
     }
 }
 

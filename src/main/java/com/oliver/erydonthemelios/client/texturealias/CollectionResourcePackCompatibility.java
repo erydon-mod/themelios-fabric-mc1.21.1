@@ -2,7 +2,7 @@ package com.oliver.erydonthemelios.client.texturealias;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import net.fabricmc.loader.api.FabricLoader;
+import com.oliver.erydonthemelios.compat.FamilyReleaseCompatibility;
 import net.minecraft.resource.InputSupplier;
 import net.minecraft.resource.ResourcePack;
 import net.minecraft.resource.ResourcePackInfo;
@@ -19,7 +19,7 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 
 /**
- * Distinguishes the new generation-2 ERYDON Collection packs from older releases.
+ * Distinguishes compatible ERYDON Collection packs from incompatible releases.
  *
  * <p>Minecraft's normal pack format only describes the Minecraft version, so
  * ERYDON's own asset generation needs a separate marker. Small third-party
@@ -33,6 +33,8 @@ public final class CollectionResourcePackCompatibility {
             LoggerFactory.getLogger("ERYDON/ResourcePackCompatibility");
     private static final String OWNER_MOD_ID = "themelios";
     private static final int CURRENT_FAMILY_ASSET_GENERATION = 2;
+    private static final Pattern FULL_SEMANTIC_VERSION =
+            Pattern.compile("[0-9]+\\.[0-9]+\\.[0-9]+");
     private static final Pattern RELEASE_NUMBER =
             Pattern.compile("(?<![0-9])(?:v)?[0-9]+\\.[0-9]+\\.[0-9]+(?![0-9])");
 
@@ -40,16 +42,24 @@ public final class CollectionResourcePackCompatibility {
     }
 
     public static boolean shouldMarkTooOld(String profileId, String description) {
-        return shouldMarkTooOld(profileId, description, currentRelease());
+        return shouldMarkTooOld(
+                profileId,
+                description,
+                currentCompatibilityGeneration()
+        );
     }
 
     static boolean shouldMarkTooOld(
             String profileId,
             String description,
-            String expectedRelease
+            int expectedGeneration
     ) {
         return looksLikeOfficialCollectionPack(profileId, description)
-                && !declaresRelease(profileId, description, expectedRelease);
+                && !declaresCompatibilityGeneration(
+                        profileId,
+                        description,
+                        expectedGeneration
+                );
     }
 
     public static ResourcePack disableIfLegacy(
@@ -61,7 +71,7 @@ public final class CollectionResourcePackCompatibility {
                 profileId,
                 description,
                 pack,
-                currentRelease()
+                currentCompatibilityGeneration()
         );
     }
 
@@ -69,14 +79,14 @@ public final class CollectionResourcePackCompatibility {
             String profileId,
             String description,
             ResourcePack pack,
-            String expectedRelease
+            int expectedGeneration
     ) {
         if (!looksLikeOfficialCollectionPack(profileId, description)) {
             return pack;
         }
 
         try {
-            if (hasCurrentMarker(pack, expectedRelease)) {
+            if (hasCurrentMarker(pack, expectedGeneration)) {
                 return pack;
             }
         } catch (IOException | RuntimeException exception) {
@@ -84,9 +94,9 @@ public final class CollectionResourcePackCompatibility {
                     profileId, exception);
         }
 
-        LOGGER.warn("Ignoring assets from incompatible older ERYDON Collection pack '{}'.",
+        LOGGER.warn("Ignoring assets from incompatible ERYDON Collection pack '{}'.",
                 profileId);
-        return new DisabledLegacyCollectionPack(pack);
+        return new DisabledIncompatibleCollectionPack(pack);
     }
 
     static boolean looksLikeOfficialCollectionPack(String profileId, String description) {
@@ -117,22 +127,21 @@ public final class CollectionResourcePackCompatibility {
         return knownFamilyName || versionedOfficialShape;
     }
 
-    private static boolean declaresRelease(
+    private static boolean declaresCompatibilityGeneration(
             String profileId,
             String description,
-            String expectedRelease
+            int expectedGeneration
     ) {
         String signal = (profileId + " " + description).toLowerCase(Locale.ROOT);
         Pattern expected = Pattern.compile(
-                "(?<![0-9])v?" + Pattern.quote(expectedRelease.toLowerCase(Locale.ROOT))
-                        + "(?![0-9.])"
+                "(?<![a-z0-9])compat" + expectedGeneration + "(?![0-9])"
         );
         return expected.matcher(signal).find();
     }
 
     private static boolean hasCurrentMarker(
             ResourcePack pack,
-            String expectedRelease
+            int expectedGeneration
     ) throws IOException {
         InputSupplier<InputStream> supplier =
                 pack.open(ResourceType.CLIENT_RESOURCES, COLLECTION_MARKER_ID);
@@ -147,27 +156,28 @@ public final class CollectionResourcePackCompatibility {
                     && marker.get("schema").getAsInt() == 1
                     && marker.has("family_asset_generation")
                     && marker.get("family_asset_generation").getAsInt()
-                    >= CURRENT_FAMILY_ASSET_GENERATION
+                    == CURRENT_FAMILY_ASSET_GENERATION
+                    && marker.has("family_compatibility_generation")
+                    && marker.get("family_compatibility_generation").getAsInt()
+                    == expectedGeneration
                     && marker.has("release")
-                    && expectedRelease.equals(marker.get("release").getAsString());
+                    && FULL_SEMANTIC_VERSION.matcher(
+                            marker.get("release").getAsString()
+                    ).matches()
+                    && marker.has("resolution")
+                    && (marker.get("resolution").getAsInt() == 32
+                    || marker.get("resolution").getAsInt() == 64);
         }
     }
 
-    private static String currentRelease() {
-        return FabricLoader.getInstance()
-                .getModContainer(OWNER_MOD_ID)
-                .orElseThrow(() -> new IllegalStateException(
-                        "Missing ERYDON Themelios mod container: " + OWNER_MOD_ID
-                ))
-                .getMetadata()
-                .getVersion()
-                .getFriendlyString();
+    private static int currentCompatibilityGeneration() {
+        return FamilyReleaseCompatibility.currentGeneration(OWNER_MOD_ID);
     }
 
-    private static final class DisabledLegacyCollectionPack implements ResourcePack {
+    private static final class DisabledIncompatibleCollectionPack implements ResourcePack {
         private final ResourcePack delegate;
 
-        private DisabledLegacyCollectionPack(ResourcePack delegate) {
+        private DisabledIncompatibleCollectionPack(ResourcePack delegate) {
             this.delegate = delegate;
         }
 

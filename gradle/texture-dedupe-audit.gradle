@@ -73,6 +73,15 @@ def inspectTextureJar = { File jarFile ->
                     "${jarFile.name} does not advertise texture alias resolver capability 1"
             )
         }
+        def expectedCompatibilityGeneration = project
+                .property('family_compatibility_generation').toString().toInteger()
+        if (fabric.custom['erydon:family_compatibility_generation']
+                != expectedCompatibilityGeneration) {
+            throw new GradleException(
+                    "${jarFile.name} does not advertise family compatibility generation "
+                            + expectedCompatibilityGeneration
+            )
+        }
 
         def manifestBytes = readBytes('META-INF/MANIFEST.MF')
         def classes = hashEntries { it.endsWith('.class') }

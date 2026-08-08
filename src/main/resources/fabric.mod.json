@@ -26,7 +26,8 @@
     }
   ],
   "custom": {
-    "erydon:texture_alias_resolver": 1
+    "erydon:texture_alias_resolver": 1,
+    "erydon:family_compatibility_generation": 2
   },
   "depends": {
     "fabricloader": ">=0.19.3",

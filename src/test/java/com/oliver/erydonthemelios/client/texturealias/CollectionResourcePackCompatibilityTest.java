@@ -10,27 +10,30 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CollectionResourcePackCompatibilityTest {
-    private static final String CURRENT_RELEASE = "1.5.13";
     private static final String CURRENT_MARKER =
-            "{\"schema\":1,\"family_asset_generation\":2,\"release\":\"1.5.13\",\"resolution\":32}";
+            "{\"schema\":1,\"family_asset_generation\":2,"
+                    + "\"family_compatibility_generation\":2,"
+                    + "\"release\":\"2.0.0\",\"resolution\":32}";
     private static final String FUTURE_MARKER =
-            "{\"schema\":1,\"family_asset_generation\":2,\"release\":\"1.6.0\",\"resolution\":64}";
+            "{\"schema\":1,\"family_asset_generation\":3,"
+                    + "\"family_compatibility_generation\":3,"
+                    + "\"release\":\"3.0.0\",\"resolution\":64}";
 
     @Test
     void marksKnownOfficialOnePointFiveTwelvePackTooOld() {
         assertTrue(CollectionResourcePackCompatibility.shouldMarkTooOld(
-                "file/ERYDON-Collection-64x-v1.5.12.zip",
-                "ERYDON Collection 64x v1.5.12",
-                CURRENT_RELEASE
+                "file/ERYDON-Collection-32x-v1.5.12.zip",
+                "ERYDON Collection 32x v1.5.12",
+                2
         ));
     }
 
     @Test
-    void acceptsCurrentOnePointFiveThirteenPackProfile() {
+    void acceptsMatchingCompatibilityDenominatorInPackProfile() {
         assertFalse(CollectionResourcePackCompatibility.shouldMarkTooOld(
-                "file/ERYDON-Collection-32x-v1.5.13.zip",
-                "ERYDON Collection 32x v1.5.13",
-                CURRENT_RELEASE
+                "file/ERYDON-Collection-64x-compat2-v2.0.0.zip",
+                "ERYDON Collection 64x",
+                2
         ));
     }
 
@@ -39,16 +42,16 @@ class CollectionResourcePackCompatibilityTest {
         assertTrue(CollectionResourcePackCompatibility.shouldMarkTooOld(
                 "file/Erydon_1.5.2_64xPBR.zip",
                 "Erydon 1.5.2 - 64x Resource Pack (CTM)",
-                CURRENT_RELEASE
+                2
         ));
     }
 
     @Test
-    void onePointSixRejectsEveryOnePointFivePackProfile() {
+    void differentCompatibilityDenominatorIsRejected() {
         assertTrue(CollectionResourcePackCompatibility.shouldMarkTooOld(
-                "file/ERYDON-Collection-64x-v1.5.13.zip",
-                "ERYDON Collection 64x v1.5.13",
-                "1.6.0"
+                "file/ERYDON-Collection-64x-compat1-v2.0.0.zip",
+                "ERYDON Collection 64x",
+                2
         ));
     }
 
@@ -57,10 +60,10 @@ class CollectionResourcePackCompatibilityTest {
         TextureAliasTestSupport.FakePack oldPack =
                 new TextureAliasTestSupport.FakePack("old-collection");
         ResourcePack disabled = CollectionResourcePackCompatibility.disableIfLegacy(
-                "file/ERYDON-Collection-64x-v1.5.12.zip",
-                "ERYDON Collection 64x v1.5.12",
+                "file/ERYDON-Collection-32x-v1.5.12.zip",
+                "ERYDON Collection 32x v1.5.12",
                 oldPack,
-                CURRENT_RELEASE
+                2
         );
 
         assertNotSame(oldPack, disabled);
@@ -69,7 +72,7 @@ class CollectionResourcePackCompatibilityTest {
     }
 
     @Test
-    void acceptsGenerationTwoMarkerAndLeavesPhysicalOverridesAlone() {
+    void acceptsMatchingGenerationMarkerAndLeavesPhysicalOverridesAlone() {
         TextureAliasTestSupport.FakePack currentPack =
                 new TextureAliasTestSupport.FakePack("current-collection");
         currentPack.put(
@@ -77,10 +80,10 @@ class CollectionResourcePackCompatibilityTest {
                 CURRENT_MARKER
         );
         assertSame(currentPack, CollectionResourcePackCompatibility.disableIfLegacy(
-                "file/ERYDON-Collection-64x-v1.5.13.zip",
-                "ERYDON Collection 64x v1.5.13",
+                "file/ERYDON-Collection-32x-compat2-v2.0.0.zip",
+                "ERYDON Collection 32x",
                 currentPack,
-                CURRENT_RELEASE
+                2
         ));
 
         TextureAliasTestSupport.FakePack physicalOverride =
@@ -89,39 +92,39 @@ class CollectionResourcePackCompatibilityTest {
                 "file/my-erydon-block-fix.zip",
                 "One ERYDON block override",
                 physicalOverride,
-                CURRENT_RELEASE
+                2
         ));
     }
 
     @Test
-    void markerReleaseMustExactlyMatchTheRunningFamilyRelease() {
-        TextureAliasTestSupport.FakePack oldPack =
-                new TextureAliasTestSupport.FakePack("old-generation-two-pack");
-        oldPack.put(
+    void packReleaseIsIndependentFromModVersionButGenerationMustMatch() {
+        TextureAliasTestSupport.FakePack futurePack =
+                new TextureAliasTestSupport.FakePack("future-generation-pack");
+        futurePack.put(
                 CollectionResourcePackCompatibility.COLLECTION_MARKER_ID,
-                CURRENT_MARKER
+                FUTURE_MARKER
         );
         ResourcePack disabled = CollectionResourcePackCompatibility.disableIfLegacy(
-                "file/ERYDON-Collection-32x-v1.5.13.zip",
-                "ERYDON Collection 32x v1.5.13",
-                oldPack,
-                "1.6.0"
+                "file/ERYDON-Collection-64x-compat3-v3.0.0.zip",
+                "ERYDON Collection 64x",
+                futurePack,
+                2
         );
-        assertNotSame(oldPack, disabled);
+        assertNotSame(futurePack, disabled);
         assertTrue(disabled.getNamespaces(ResourceType.CLIENT_RESOURCES).isEmpty());
         disabled.close();
 
         TextureAliasTestSupport.FakePack currentPack =
-                new TextureAliasTestSupport.FakePack("current-one-point-six-pack");
+                new TextureAliasTestSupport.FakePack("current-generation-pack");
         currentPack.put(
                 CollectionResourcePackCompatibility.COLLECTION_MARKER_ID,
-                FUTURE_MARKER
+                CURRENT_MARKER
         );
         assertSame(currentPack, CollectionResourcePackCompatibility.disableIfLegacy(
-                "file/ERYDON-Collection-64x-v1.6.0.zip",
-                "ERYDON Collection 64x v1.6.0",
+                "file/ERYDON-Collection-32x-compat2-v2.0.0.zip",
+                "ERYDON Collection 32x",
                 currentPack,
-                "1.6.0"
+                2
         ));
     }
 }
