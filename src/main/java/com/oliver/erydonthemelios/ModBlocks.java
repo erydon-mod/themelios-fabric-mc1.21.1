@@ -6,6 +6,7 @@ import com.oliver.erydonthemelios.block.LayerVerticalBlock;
 import com.oliver.erydonthemelios.block.PostBlock;
 import com.oliver.erydonthemelios.block.VerticalSliceBlock;
 import com.oliver.erydonthemelios.block.CylinderBlock;
+import com.oliver.erydonthemelios.block.CorniceBlock;
 import com.oliver.erydonthemelios.item.ThemeliosBlockItem;
 import com.oliver.erydonthemelios.migration.ThemeliosIdMigration;
 import net.minecraft.block.AbstractBlock;
@@ -84,6 +85,14 @@ public final class ModBlocks {
         }
         for (String name : ModBlockIds.CYLINDER_LARGES) {
             blocks.put(name, registerBlock(name, new CylinderBlock(createStoneShapeSettings(), 0.0, 16.0)));
+        }
+        for (String name : ModBlockIds.CORNICE_SMALLS) {
+            blocks.put(name, registerBlock(name,
+                    new CorniceBlock(createStoneShapeSettings(), CorniceBlock.Size.SMALL)));
+        }
+        for (String name : ModBlockIds.CORNICE_LARGES) {
+            blocks.put(name, registerBlock(name,
+                    new CorniceBlock(createStoneShapeSettings(), CorniceBlock.Size.LARGE)));
         }
         return Collections.unmodifiableMap(blocks);
     }

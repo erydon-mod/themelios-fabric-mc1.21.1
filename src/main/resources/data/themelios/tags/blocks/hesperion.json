@@ -107,6 +107,10 @@
     "themelios:hesperion_herringbone_bronze_layer_vertical",
     "themelios:hesperion_herringbone_grout_layer_vertical",
     "themelios:hesperion_hewn_layer_vertical",
-    "themelios:hesperion_rusticated_layer_vertical"
+    "themelios:hesperion_rusticated_layer_vertical",
+    "themelios:hesperion_cornice_small",
+    "themelios:hesperion_cornice_large",
+    "themelios:hesperion_aged_cornice_small",
+    "themelios:hesperion_aged_cornice_large"
   ]
 }

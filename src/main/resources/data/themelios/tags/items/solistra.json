@@ -107,6 +107,10 @@
     "themelios:solistra_herringbone_bronze_layer_vertical",
     "themelios:solistra_herringbone_grout_layer_vertical",
     "themelios:solistra_hewn_layer_vertical",
-    "themelios:solistra_rusticated_layer_vertical"
+    "themelios:solistra_rusticated_layer_vertical",
+    "themelios:solistra_cornice_small",
+    "themelios:solistra_cornice_large",
+    "themelios:solistra_aged_cornice_small",
+    "themelios:solistra_aged_cornice_large"
   ]
 }

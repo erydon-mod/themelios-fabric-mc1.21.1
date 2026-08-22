@@ -107,6 +107,10 @@
     "themelios:laurentium_herringbone_bronze_layer_vertical",
     "themelios:laurentium_herringbone_grout_layer_vertical",
     "themelios:laurentium_hewn_layer_vertical",
-    "themelios:laurentium_rusticated_layer_vertical"
+    "themelios:laurentium_rusticated_layer_vertical",
+    "themelios:laurentium_cornice_small",
+    "themelios:laurentium_cornice_large",
+    "themelios:laurentium_aged_cornice_small",
+    "themelios:laurentium_aged_cornice_large"
   ]
 }

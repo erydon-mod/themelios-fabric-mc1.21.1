@@ -85,6 +85,10 @@
     "themelios:portorium_herringbone_bronze_layer_vertical",
     "themelios:portorium_herringbone_grout_layer_vertical",
     "themelios:portorium_hewn_layer_vertical",
-    "themelios:portorium_rusticated_layer_vertical"
+    "themelios:portorium_rusticated_layer_vertical",
+    "themelios:portorium_cornice_small",
+    "themelios:portorium_cornice_large",
+    "themelios:portorium_aged_cornice_small",
+    "themelios:portorium_aged_cornice_large"
   ]
 }

@@ -77,6 +77,10 @@
     "themelios:latmion_herringbone_bronze_layer_vertical",
     "themelios:latmion_herringbone_grout_layer_vertical",
     "themelios:latmion_hewn_layer_vertical",
-    "themelios:latmion_rusticated_layer_vertical"
+    "themelios:latmion_rusticated_layer_vertical",
+    "themelios:latmion_cornice_small",
+    "themelios:latmion_cornice_large",
+    "themelios:latmion_aged_cornice_small",
+    "themelios:latmion_aged_cornice_large"
   ]
 }

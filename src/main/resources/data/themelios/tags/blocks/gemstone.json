@@ -236,6 +236,14 @@
     "themelios:latmion_herringbone_bronze_layer_vertical",
     "themelios:latmion_herringbone_grout_layer_vertical",
     "themelios:psamatheon_herringbone_bronze_layer_vertical",
-    "themelios:psamatheon_herringbone_grout_layer_vertical"
+    "themelios:psamatheon_herringbone_grout_layer_vertical",
+    "themelios:aganite_cornice_small",
+    "themelios:aganite_cornice_large",
+    "themelios:aganite_aged_cornice_small",
+    "themelios:aganite_aged_cornice_large",
+    "themelios:borealis_cornice_small",
+    "themelios:borealis_cornice_large",
+    "themelios:borealis_aged_cornice_small",
+    "themelios:borealis_aged_cornice_large"
   ]
 }

@@ -85,6 +85,10 @@
     "themelios:imperium_herringbone_bronze_layer_vertical",
     "themelios:imperium_herringbone_grout_layer_vertical",
     "themelios:imperium_hewn_layer_vertical",
-    "themelios:imperium_rusticated_layer_vertical"
+    "themelios:imperium_rusticated_layer_vertical",
+    "themelios:imperium_cornice_small",
+    "themelios:imperium_cornice_large",
+    "themelios:imperium_aged_cornice_small",
+    "themelios:imperium_aged_cornice_large"
   ]
 }

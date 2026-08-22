@@ -85,6 +85,10 @@
     "themelios:nerium_herringbone_bronze_layer_vertical",
     "themelios:nerium_herringbone_grout_layer_vertical",
     "themelios:nerium_hewn_layer_vertical",
-    "themelios:nerium_rusticated_layer_vertical"
+    "themelios:nerium_rusticated_layer_vertical",
+    "themelios:nerium_cornice_small",
+    "themelios:nerium_cornice_large",
+    "themelios:nerium_aged_cornice_small",
+    "themelios:nerium_aged_cornice_large"
   ]
 }

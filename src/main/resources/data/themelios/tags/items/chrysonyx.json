@@ -107,6 +107,10 @@
     "themelios:chrysonyx_herringbone_bronze_layer_vertical",
     "themelios:chrysonyx_herringbone_grout_layer_vertical",
     "themelios:chrysonyx_hewn_layer_vertical",
-    "themelios:chrysonyx_rusticated_layer_vertical"
+    "themelios:chrysonyx_rusticated_layer_vertical",
+    "themelios:chrysonyx_cornice_small",
+    "themelios:chrysonyx_cornice_large",
+    "themelios:chrysonyx_aged_cornice_small",
+    "themelios:chrysonyx_aged_cornice_large"
   ]
 }

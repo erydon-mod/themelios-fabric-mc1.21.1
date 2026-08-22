@@ -26,7 +26,9 @@ final class ModBlockOrdering {
             Map.entry("horizontal_slice", 51),
             Map.entry("post", 52),
             Map.entry("cylinder_small", 53),
-            Map.entry("cylinder_large", 54)
+            Map.entry("cylinder_large", 54),
+            Map.entry("cornice_small", 55),
+            Map.entry("cornice_large", 56)
     );
 
     private static final Map<String, Integer> DECORATION_ORDER = Map.ofEntries(
@@ -75,8 +77,10 @@ final class ModBlockOrdering {
             return weaveTextureShape(remainder);
         }
 
-        boolean aged = remainder.endsWith("_aged");
-        String base = aged ? remainder.substring(0, remainder.length() - "_aged".length()) : remainder;
+        boolean aged = remainder.startsWith("aged_") || remainder.endsWith("_aged");
+        String base = remainder.startsWith("aged_")
+                ? remainder.substring("aged_".length())
+                : aged ? remainder.substring(0, remainder.length() - "_aged".length()) : remainder;
         int ageOrder = aged ? 1 : 0;
 
         if (base.startsWith("block_")) {

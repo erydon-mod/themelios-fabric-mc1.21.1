@@ -85,6 +85,10 @@
     "themelios:noxoplis_herringbone_bronze_layer_vertical",
     "themelios:noxoplis_herringbone_grout_layer_vertical",
     "themelios:noxoplis_hewn_layer_vertical",
-    "themelios:noxoplis_rusticated_layer_vertical"
+    "themelios:noxoplis_rusticated_layer_vertical",
+    "themelios:noxoplis_cornice_small",
+    "themelios:noxoplis_cornice_large",
+    "themelios:noxoplis_aged_cornice_small",
+    "themelios:noxoplis_aged_cornice_large"
   ]
 }

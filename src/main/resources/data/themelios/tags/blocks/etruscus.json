@@ -85,6 +85,10 @@
     "themelios:etruscus_herringbone_bronze_layer_vertical",
     "themelios:etruscus_herringbone_grout_layer_vertical",
     "themelios:etruscus_hewn_layer_vertical",
-    "themelios:etruscus_rusticated_layer_vertical"
+    "themelios:etruscus_rusticated_layer_vertical",
+    "themelios:etruscus_cornice_small",
+    "themelios:etruscus_cornice_large",
+    "themelios:etruscus_aged_cornice_small",
+    "themelios:etruscus_aged_cornice_large"
   ]
 }

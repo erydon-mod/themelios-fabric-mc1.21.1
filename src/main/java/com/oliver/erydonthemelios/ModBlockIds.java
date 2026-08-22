@@ -1,6 +1,7 @@
 package com.oliver.erydonthemelios;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 final class ModBlockIds {
     static final List<String> FULL_BLOCKS = List.of(
@@ -2141,6 +2142,14 @@ final class ModBlockIds {
 
     static final List<String> CYLINDER_SMALLS = cylinderIds("cylinder_small");
     static final List<String> CYLINDER_LARGES = cylinderIds("cylinder_large");
+    private static final List<String> CORNICE_MATERIALS = List.of(
+            "aganite", "aterzon", "borealis", "brectite", "calacattum", "chalstrom", "chrysonyx",
+            "etruscus", "gelastrum", "glacium", "hesperion", "imperium", "kelastrion", "kylorion",
+            "latmion", "laurentium", "mielonyx", "nerium", "noxoplis", "porphyros", "portorium",
+            "psamatheon", "rosinium", "sanguenite", "selenephos", "solistra", "striatus"
+    );
+    static final List<String> CORNICE_SMALLS = corniceIds("cornice_small");
+    static final List<String> CORNICE_LARGES = corniceIds("cornice_large");
 
     private ModBlockIds() {
     }
@@ -2148,6 +2157,14 @@ final class ModBlockIds {
     private static List<String> cylinderIds(String shapeName) {
         return POSTS.stream()
                 .map(name -> replacePostSuffix(name, shapeName))
+                .toList();
+    }
+
+    private static List<String> corniceIds(String shapeName) {
+        return CORNICE_MATERIALS.stream()
+                .flatMap(material -> Stream.of(
+                        material + "_" + shapeName,
+                        material + "_aged_" + shapeName))
                 .toList();
     }
 

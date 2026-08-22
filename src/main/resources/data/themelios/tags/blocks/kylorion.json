@@ -107,6 +107,10 @@
     "themelios:kylorion_herringbone_bronze_layer_vertical",
     "themelios:kylorion_herringbone_grout_layer_vertical",
     "themelios:kylorion_hewn_layer_vertical",
-    "themelios:kylorion_rusticated_layer_vertical"
+    "themelios:kylorion_rusticated_layer_vertical",
+    "themelios:kylorion_cornice_small",
+    "themelios:kylorion_cornice_large",
+    "themelios:kylorion_aged_cornice_small",
+    "themelios:kylorion_aged_cornice_large"
   ]
 }

@@ -85,6 +85,10 @@
     "themelios:selenephos_herringbone_bronze_layer_vertical",
     "themelios:selenephos_herringbone_grout_layer_vertical",
     "themelios:selenephos_hewn_layer_vertical",
-    "themelios:selenephos_rusticated_layer_vertical"
+    "themelios:selenephos_rusticated_layer_vertical",
+    "themelios:selenephos_cornice_small",
+    "themelios:selenephos_cornice_large",
+    "themelios:selenephos_aged_cornice_small",
+    "themelios:selenephos_aged_cornice_large"
   ]
 }

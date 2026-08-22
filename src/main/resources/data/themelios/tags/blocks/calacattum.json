@@ -107,6 +107,10 @@
     "themelios:calacattum_hewn_layer_vertical",
     "themelios:calacattum_portorium_weave_bronze_layer_vertical",
     "themelios:calacattum_portorium_weave_grout_layer_vertical",
-    "themelios:calacattum_rusticated_layer_vertical"
+    "themelios:calacattum_rusticated_layer_vertical",
+    "themelios:calacattum_cornice_small",
+    "themelios:calacattum_cornice_large",
+    "themelios:calacattum_aged_cornice_small",
+    "themelios:calacattum_aged_cornice_large"
   ]
 }

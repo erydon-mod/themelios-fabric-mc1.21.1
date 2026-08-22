@@ -107,6 +107,10 @@
     "themelios:gelastrum_herringbone_bronze_layer_vertical",
     "themelios:gelastrum_herringbone_grout_layer_vertical",
     "themelios:gelastrum_hewn_layer_vertical",
-    "themelios:gelastrum_rusticated_layer_vertical"
+    "themelios:gelastrum_rusticated_layer_vertical",
+    "themelios:gelastrum_cornice_small",
+    "themelios:gelastrum_cornice_large",
+    "themelios:gelastrum_aged_cornice_small",
+    "themelios:gelastrum_aged_cornice_large"
   ]
 }

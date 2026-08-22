@@ -1,5 +1,7 @@
 package com.oliver.erydonthemelios;
 
+import com.oliver.erydonthemelios.block.CorniceBlock;
+
 import net.fabricmc.fabric.api.loot.v2.LootTableEvents;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
@@ -46,6 +48,16 @@ public final class ModLoot {
                         .conditionally(BlockStatePropertyLootCondition.builder(block)
                                 .properties(StatePredicate.Builder.create()
                                         .exactMatch(SlabBlock.TYPE, SlabType.DOUBLE))));
+            }
+            if (block instanceof CorniceBlock) {
+                for (CorniceBlock.CorniceShape shape : CorniceBlock.CorniceShape.values()) {
+                    if (!shape.isStraight()) {
+                        entry.apply(SetCountLootFunction.builder(ConstantLootNumberProvider.create(2.0F))
+                                .conditionally(BlockStatePropertyLootCondition.builder(block)
+                                        .properties(StatePredicate.Builder.create()
+                                                .exactMatch(CorniceBlock.SHAPE, shape))));
+                    }
+                }
             }
 
             LootPool.Builder pool = LootPool.builder()

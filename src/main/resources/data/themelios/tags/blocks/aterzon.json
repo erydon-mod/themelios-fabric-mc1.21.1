@@ -85,6 +85,10 @@
     "themelios:aterzon_herringbone_bronze_layer_vertical",
     "themelios:aterzon_herringbone_grout_layer_vertical",
     "themelios:aterzon_hewn_layer_vertical",
-    "themelios:aterzon_rusticated_layer_vertical"
+    "themelios:aterzon_rusticated_layer_vertical",
+    "themelios:aterzon_cornice_small",
+    "themelios:aterzon_cornice_large",
+    "themelios:aterzon_aged_cornice_small",
+    "themelios:aterzon_aged_cornice_large"
   ]
 }

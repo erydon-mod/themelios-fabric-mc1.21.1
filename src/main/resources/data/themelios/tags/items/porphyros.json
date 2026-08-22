@@ -85,6 +85,10 @@
     "themelios:porphyros_herringbone_bronze_layer_vertical",
     "themelios:porphyros_herringbone_grout_layer_vertical",
     "themelios:porphyros_hewn_layer_vertical",
-    "themelios:porphyros_rusticated_layer_vertical"
+    "themelios:porphyros_rusticated_layer_vertical",
+    "themelios:porphyros_cornice_small",
+    "themelios:porphyros_cornice_large",
+    "themelios:porphyros_aged_cornice_small",
+    "themelios:porphyros_aged_cornice_large"
   ]
 }

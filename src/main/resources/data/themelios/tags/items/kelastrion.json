@@ -77,6 +77,10 @@
     "themelios:kelastrion_herringbone_bronze_layer_vertical",
     "themelios:kelastrion_herringbone_grout_layer_vertical",
     "themelios:kelastrion_hewn_layer_vertical",
-    "themelios:kelastrion_rusticated_layer_vertical"
+    "themelios:kelastrion_rusticated_layer_vertical",
+    "themelios:kelastrion_cornice_small",
+    "themelios:kelastrion_cornice_large",
+    "themelios:kelastrion_aged_cornice_small",
+    "themelios:kelastrion_aged_cornice_large"
   ]
 }

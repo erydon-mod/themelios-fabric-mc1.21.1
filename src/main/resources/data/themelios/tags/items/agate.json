@@ -85,6 +85,10 @@
     "themelios:aganite_herringbone_bronze_layer_vertical",
     "themelios:aganite_herringbone_grout_layer_vertical",
     "themelios:aganite_hewn_layer_vertical",
-    "themelios:aganite_rusticated_layer_vertical"
+    "themelios:aganite_rusticated_layer_vertical",
+    "themelios:aganite_cornice_small",
+    "themelios:aganite_cornice_large",
+    "themelios:aganite_aged_cornice_small",
+    "themelios:aganite_aged_cornice_large"
   ]
 }

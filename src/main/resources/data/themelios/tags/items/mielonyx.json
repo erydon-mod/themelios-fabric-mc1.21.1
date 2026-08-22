@@ -107,6 +107,10 @@
     "themelios:mielonyx_hewn_layer_vertical",
     "themelios:mielonyx_imperium_weave_bronze_layer_vertical",
     "themelios:mielonyx_imperium_weave_grout_layer_vertical",
-    "themelios:mielonyx_rusticated_layer_vertical"
+    "themelios:mielonyx_rusticated_layer_vertical",
+    "themelios:mielonyx_cornice_small",
+    "themelios:mielonyx_cornice_large",
+    "themelios:mielonyx_aged_cornice_small",
+    "themelios:mielonyx_aged_cornice_large"
   ]
 }

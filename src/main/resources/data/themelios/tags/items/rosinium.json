@@ -107,6 +107,10 @@
     "themelios:rosinium_hewn_layer_vertical",
     "themelios:rosinium_rusticated_layer_vertical",
     "themelios:rosinium_sanguenite_weave_bronze_layer_vertical",
-    "themelios:rosinium_sanguenite_weave_grout_layer_vertical"
+    "themelios:rosinium_sanguenite_weave_grout_layer_vertical",
+    "themelios:rosinium_cornice_small",
+    "themelios:rosinium_cornice_large",
+    "themelios:rosinium_aged_cornice_small",
+    "themelios:rosinium_aged_cornice_large"
   ]
 }

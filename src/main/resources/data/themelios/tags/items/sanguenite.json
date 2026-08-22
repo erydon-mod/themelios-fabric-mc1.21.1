@@ -85,6 +85,10 @@
     "themelios:sanguenite_herringbone_bronze_layer_vertical",
     "themelios:sanguenite_herringbone_grout_layer_vertical",
     "themelios:sanguenite_hewn_layer_vertical",
-    "themelios:sanguenite_rusticated_layer_vertical"
+    "themelios:sanguenite_rusticated_layer_vertical",
+    "themelios:sanguenite_cornice_small",
+    "themelios:sanguenite_cornice_large",
+    "themelios:sanguenite_aged_cornice_small",
+    "themelios:sanguenite_aged_cornice_large"
   ]
 }

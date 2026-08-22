@@ -107,6 +107,10 @@
     "themelios:chalstrom_herringbone_bronze_layer_vertical",
     "themelios:chalstrom_herringbone_grout_layer_vertical",
     "themelios:chalstrom_hewn_layer_vertical",
-    "themelios:chalstrom_rusticated_layer_vertical"
+    "themelios:chalstrom_rusticated_layer_vertical",
+    "themelios:chalstrom_cornice_small",
+    "themelios:chalstrom_cornice_large",
+    "themelios:chalstrom_aged_cornice_small",
+    "themelios:chalstrom_aged_cornice_large"
   ]
 }
